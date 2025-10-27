@@ -27,6 +27,7 @@ A autenticação é feita via chave de API (API Key).
 ```
 
 # Métodos disponíveis (endpoints) na API
+Os links foram simplificados para melhor compreensão de como eles funcionam
 
 ```?t=``` = Busca filme/série pelo título completo. <br>
 **EXEMPLO:** ` https://www.omdbapi.com/?t=Labyrinth `
