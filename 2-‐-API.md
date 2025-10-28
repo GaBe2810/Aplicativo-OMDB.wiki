@@ -76,12 +76,13 @@ Os links foram simplificados para melhor compreensão de como eles funcionam
 | `Title` | String | Nome do filme/série |
 | `Year` | String | Ano de lançamento |
 | `Genre` | String | Gênero(s) |
+| `Rated` | String | Faixa Etária |
 | `Director` | String | Diretor(es) |
 | `Actors` | String | Elenco principal |
 | `Plot` | String | Sinopse |
 | `Poster` | String (URL) | Link do pôster |
 | `imdbID` | String | Identificação IMDb |
-| `imdbRating` | String | Avaliação IMDb |
+| `Runtime` | String | Tempo |
 | `Type` | String | Tipo de mídia (movie/series/episode) |
 | `Response` | Boolean (string) | “True” se a busca foi bem-sucedida |
 
