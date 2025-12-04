@@ -26,3 +26,5 @@
 `Text` -> Informações sobre o filme escolhido, titulo na parte superior da tela, depois da imagem será apresentado uma lista de informações do filme.
 
 
+<h2>Widget utilizado na aplicação</h2>
+<p>Além dos widgets utilizados no figma, aplicação inseriu um botão de pesquisar. Foi utilizado a linguagem de programação dart para a aplicação de todos os widgets.</p>
