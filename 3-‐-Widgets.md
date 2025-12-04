@@ -28,3 +28,4 @@
 
 <h2>Widget utilizado na aplicação</h2>
 <p>Além dos widgets utilizados no figma, aplicação inseriu um botão de pesquisar. Foi utilizado a linguagem de programação dart para a aplicação de todos os widgets.</p>
+<img width="501" height="67" alt="image" src="https://github.com/user-attachments/assets/439288be-94c1-47a9-aafc-887fc69bd016" />
