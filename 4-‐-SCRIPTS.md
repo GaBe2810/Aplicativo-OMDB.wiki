@@ -361,3 +361,49 @@ class PaginaInfo extends StatelessWidget {
 - Dentro do método `build`, o código pega a largura e altura da tela para ajustar tamanhos de textos e imagens de forma responsiva, detectando também se o dispositivo é um tablet. A tela é construída com um `Scaffold` que define o fundo e o `AppBar`, onde o título exibido é o nome do filme clicado anteriormente.
 
 - O corpo da tela usa um `FutureBuilder,` que envia uma requisição para a API buscando informações mais completas do filme usando o imdbID. Enquanto os dados não chegam, é exibido um indicador de carregamento. Quando a resposta chega, o conteúdo da página é montado em um `SingleChildScrollView`.
+
+# ApiServico
+
+```dart
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import '../modelojson/modelojson.dart';
+
+class OmdbService {
+  final String apiKey = 'bf325c9';
+
+  Future<List<Filmes>> procurarFilme(String title, String year) async {
+    if (title.isEmpty) return [];
+
+    final url = Uri.parse(
+      'https://www.omdbapi.com/?apikey=$apiKey&s=$title${year.isNotEmpty ? '&y=$year' : ''}',
+    );
+
+    final res = await http.get(url);
+    final data = jsonDecode(res.body);
+
+    if (data['Search'] == null) return [];
+
+    return (data['Search'] as List)
+        .map((json) => Filmes.fromJson(json))
+        .toList();
+  }
+
+  Future<FilmesInfo> pegarInformacao(String imdbID) async {
+    final url = Uri.parse(
+      'https://www.omdbapi.com/?apikey=$apiKey&i=$imdbID&plot=full',
+    );
+
+    final res = await http.get(url);
+    final data = jsonDecode(res.body);
+
+    return FilmesInfo.fromJson(data);
+  }
+}
+```
+
+- No início do script são importadas as bibliotecas necessárias: o http para fazer requisições à API, o `jsonDecode` para converter as respostas em mapas utilizáveis, e os modelos que representam os dados dos filmes. A classe `OmdbService` é responsável por toda a comunicação com a API OMDb e armazena a chave de acesso dentro da variável `apiKey`.
+
+- O método `procurarFilme` funciona como a busca principal. Ele recebe o título e o ano do filme. Primeiro verifica se o título está vazio; se estiver, retorna uma lista vazia. Em seguida, monta a URL da requisição, incluindo a chave da API, o título e o ano (caso tenha sido informado). Depois envia a requisição HTTP e decodifica a resposta. Se a API não retornar a chave `Search`, significa que não há resultados, então uma lista vazia é devolvida. Caso contrário, cada item da lista é transformado em um objeto Filmes usando o método `fromJson`.
+
+- Já o método `pegarInformacao` recebe o imdbID do filme selecionado e monta uma URL específica para buscar informações completas, incluindo a sinopse. Ele envia a requisição, decodifica o JSON retornado e transforma tudo em um objeto `FilmesInfo`, que contém todos os detalhes necessários para a tela de informações.
