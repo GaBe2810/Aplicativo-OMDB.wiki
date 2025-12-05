@@ -407,3 +407,79 @@ class OmdbService {
 - O método `procurarFilme` funciona como a busca principal. Ele recebe o título e o ano do filme. Primeiro verifica se o título está vazio; se estiver, retorna uma lista vazia. Em seguida, monta a URL da requisição, incluindo a chave da API, o título e o ano (caso tenha sido informado). Depois envia a requisição HTTP e decodifica a resposta. Se a API não retornar a chave `Search`, significa que não há resultados, então uma lista vazia é devolvida. Caso contrário, cada item da lista é transformado em um objeto Filmes usando o método `fromJson`.
 
 - Já o método `pegarInformacao` recebe o imdbID do filme selecionado e monta uma URL específica para buscar informações completas, incluindo a sinopse. Ele envia a requisição, decodifica o JSON retornado e transforma tudo em um objeto `FilmesInfo`, que contém todos os detalhes necessários para a tela de informações.
+
+# modelojson
+
+```dart
+class Filmes {
+  final String title;
+  final String year;
+  final String imdbID;
+  final String poster;
+
+  Filmes({
+    required this.title,
+    required this.year,
+    required this.imdbID,
+    required this.poster,
+  });
+
+  factory Filmes.fromJson(Map<String, dynamic> json) {
+    return Filmes(
+      title: json['Title'] ?? '',
+      year: json['Year'] ?? '',
+      imdbID: json['imdbID'] ?? '',
+      poster: json['Poster'] ?? '',
+    );
+  }
+}
+
+class FilmesInfo {
+  final String title;
+  final String year;
+  final String rated;
+  final String released;
+  final String runtime;
+  final String genre;
+  final String director;
+  final String writer;
+  final String actors;
+  final String plot;
+  final String poster;
+
+  FilmesInfo({
+    required this.title,
+    required this.year,
+    required this.rated,
+    required this.released,
+    required this.runtime,
+    required this.genre,
+    required this.director,
+    required this.writer,
+    required this.actors,
+    required this.plot,
+    required this.poster,
+  });
+
+  factory FilmesInfo.fromJson(Map<String, dynamic> json) {
+    return FilmesInfo(
+      title: json['Title'] ?? '',
+      year: json['Year'] ?? '',
+      rated: json['Rated'] ?? '',
+      released: json['Released'] ?? '',
+      runtime: json['Runtime'] ?? '',
+      genre: json['Genre'] ?? '',
+      director: json['Director'] ?? '',
+      writer: json['Writer'] ?? '',
+      actors: json['Actors'] ?? '',
+      plot: json['Plot'] ?? '',
+      poster: json['Poster'] ?? '',
+    );
+  }
+}
+```
+
+
+- No início do script são definidas duas classes responsáveis por armazenar os dados retornados da API OMDb. A primeira é a classe `Filmes`, que representa as informações básicas de um filme exibido na lista de resultados, como título, ano, ID do IMDb e pôster. Cada atributo é obrigatório e é inicializado no construtor. Logo abaixo, o método `fromJson` funciona como um conversor: ele recebe o JSON retornado da API e transforma automaticamente em um objeto `Filmes`, garantindo que, caso algum campo venha nulo, ele seja substituído por uma string vazia.
+
+- A segunda classe é `FilmesInfo`, que representa os detalhes completos do filme quando o usuário abre a página de informações. Essa classe contém mais atributos, como classificação indicativa, data de lançamento, duração, gênero, diretor, escritor, atores, sinopse e o pôster. Assim como na classe anterior, o construtor recebe todos os valores obrigatórios, e o método `fromJson` converte o mapa de dados da API em um objeto `FilmesInfo`, garantindo que nenhum valor nulo quebre o aplicativo.
